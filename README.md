@@ -1,53 +1,65 @@
-# Auto Quiz Skipper - Chrome Extension
+# Udemy Auto-Skip — Chrome Extension
 
-Automatically skips article quizzes and keeps videos playing continuously on supported platforms. Ideal for uninterrupted learning and seamless video playback.
+An experimental Chrome extension that can advance past Udemy curriculum items identified as quizzes or articles. It uses a Manifest V3 background service worker, a popup control and a content script injected into the active Udemy tab.
 
-## Features
-- ✅ Automatically detects and skips article quizzes.
-- ▶️ Ensures continuous video playback.
-- ⚡ Lightweight and runs efficiently in the background.
-- 🌍 Works seamlessly with supported learning platforms.
+**Repository:** [Saurabh11Sharma/udemy-auto-skip-quiz-article](https://github.com/Saurabh11Sharma/udemy-auto-skip-quiz-article)
 
-## Installation
-```sh
-# Clone the repository
-git clone https://github.com/saurabh11sharma/auto-quiz-skipper.git
+## What it does
 
-# Navigate to the project folder
-cd auto-quiz-skipper
-```
+- Adds an extension popup with an enable / disable control.
+- Uses the Manifest V3 `chrome.scripting` API to inject its content script into the active tab.
+- Checks the current Udemy curriculum item title.
+- When the title indicates a quiz or article and the Udemy next-item control is present, clicks that control to move to the next item.
+- Runs the check periodically while enabled and stops when disabled.
 
-## Steps to install
-1. Open Google Chrome and go to chrome://extensions/.
-2. Enable "Developer mode" (toggle in the top right corner).
-3. Click "Load unpacked" and select the extension folder.
-4. The extension will now be installed and active.
+This is a small experimental utility, not a production-supported product. It does not implement video playback automation; it leaves video lessons untouched.
 
-## 📌 Usage
-Once installed, click on On / Start button to enable the extension and Stop at will.
-No additional setup is required.
-Enjoy uninterrupted video playback while the extension skips article quizzes for you.
+## Implementation
 
-## 🔄 Compatibility
-Designed for learning platforms with article quizzes and video content.
-If you experience issues on a specific site, please create an issue.
+| File | Responsibility |
+|---|---|
+| `manifest.json` | Manifest V3 metadata, popup, service worker and Udemy host permissions. |
+| `popup.html` / `popup.js` | Toolbar popup and enable / disable control. |
+| `background.js` | Extension state and content-script injection / messaging. |
+| `content.js` | Checks the current curriculum item and activates the next-item control when a quiz or article is detected. |
+| `icon16.png`, `icon48.png`, `icon128.png` | Chrome extension icons. |
 
-## 🤝 Contributing
-Contributions are welcome!
-Feel free to fork this repository, make improvements, and submit a pull request.
+## Install locally in Chrome
 
-## 📝 License
-This project is licensed under the MIT License.
-See the LICENSE file for details.
+The extension is distributed as source code and is loaded unpacked. It is not installed from the Chrome Web Store.
 
-## ❤️ Acknowledgments
-Thanks to the open-source community for inspiration and guidance.
+1. Clone this repository:
 
-## 🛠️ Support
-If you encounter any issues or have suggestions, please open an issue on GitHub.
+   ```bash
+   git clone https://github.com/Saurabh11Sharma/udemy-auto-skip-quiz-article.git
+   cd udemy-auto-skip-quiz-article
+   ```
 
-## 🌟 Stay Updated
-Star this repository ⭐ to stay updated with future improvements!
+2. Open `chrome://extensions` in Google Chrome.
+3. Turn on **Developer mode**.
+4. Select **Load unpacked**.
+5. Choose the cloned repository folder containing `manifest.json`.
+6. Open a Udemy course page, select the extension icon and choose **Enable Auto-Skip**.
 
-## 📬 Contact
-For any queries, feel free to reach out via GitHub Issues.
+Use the popup again to disable the extension.
+
+## Permissions and compatibility
+
+The manifest requests:
+
+- `activeTab` — access to the tab after the user interacts with the extension.
+- `scripting` — inject the content script into the active tab.
+- Host access for `www.udemy.com` — limits the declared site scope to Udemy.
+
+The implementation relies on Udemy page selectors such as the current curriculum title and next-item control. If Udemy changes its page structure or navigation behavior, the extension may stop detecting items correctly and require code updates. It currently targets Chrome and Udemy course pages; compatibility with other browsers or learning platforms is not claimed.
+
+## Known limitations
+
+- This is an experimental personal project and has no published automated browser-test suite.
+- The extension depends on the current Udemy page structure and selectors.
+- The popup state is maintained by the background service worker for the current extension session.
+- The extension does not guarantee that every quiz or article type will be detected.
+
+## Contributing
+
+Issues and pull requests are welcome. Please include the Chrome version, affected Udemy page type and reproduction steps when reporting a problem. Do not include course content, personal account information or other private data in issue reports.
